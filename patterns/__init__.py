@@ -22,6 +22,15 @@ from patterns.christmas import (
     ChristmasTreeLights,
 )
 from patterns.creeping_moss import CreepingMoss
+from patterns.new_year import (
+    CelebrationRibbons,
+    ChampagneBubbles,
+    Confetti,
+    DiscoBall,
+    FireworksEmbers,
+    MidnightBloom,
+    YearTransition,
+)
 from patterns.eclipse import BloodMoonEclipse
 from patterns.halloween import (
     BreathingFog,
@@ -38,6 +47,13 @@ from patterns.fall import (
 )
 
 ALL_PATTERNS = [
+    FireworksEmbers,
+    YearTransition,
+    DiscoBall,
+    ChampagneBubbles,
+    Confetti,
+    CelebrationRibbons,
+    MidnightBloom,
     Snowfall,
     ChristmasTwinkles,
     Fireplace,
