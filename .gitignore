@@ -2,3 +2,9 @@ __pycache__/
 *.pyc
 .venv/
 .vscode/
+build/
+.build/
+arduino_secrets.h
+*.bin
+*.elf
+*.map
