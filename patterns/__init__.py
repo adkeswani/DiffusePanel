@@ -8,6 +8,19 @@ from patterns.plasma import Plasma
 from patterns.falling_leaves import FallingLeaves
 from patterns.dreamy_aurora import DreamyAurora
 from patterns.falling_sand import FallingSand
+from patterns.snowfall import Snowfall
+from patterns.christmas import (
+    ChristmasTwinkles,
+    Fireplace,
+    Candlelight,
+    ChristmasLights,
+    ChristmasTree,
+    CandyCane,
+    ChristmasPlaid,
+    ChristmasBauble,
+    GoldenShimmer,
+    ChristmasTreeLights,
+)
 from patterns.creeping_moss import CreepingMoss
 from patterns.eclipse import BloodMoonEclipse
 from patterns.halloween import (
@@ -25,6 +38,17 @@ from patterns.fall import (
 )
 
 ALL_PATTERNS = [
+    Snowfall,
+    ChristmasTwinkles,
+    Fireplace,
+    Candlelight,
+    ChristmasLights,
+    ChristmasTree,
+    CandyCane,
+    ChristmasPlaid,
+    ChristmasBauble,
+    GoldenShimmer,
+    ChristmasTreeLights,
     HalloweenRingFade,
     EvilEyes,
     BreathingFog,

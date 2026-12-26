@@ -43,6 +43,38 @@ The firmware (`DiffusePanelPatterns/DiffusePanelPatterns.ino`) is fully function
 - **Moon** — Sphere with wandering 3D light source (exists in Python simulator)
 - **Ring Wave** — (exists in Python simulator)
 
+### Christmas Firmware
+
+`ChristmasPatterns/ChristmasPatterns.ino` ports the selected simulator effects
+in this cycle order:
+
+1. **Snowfall** — drifting white flakes; at 75 settled flakes, shed the bottom
+   row and shift only the pile down. Flakes have fixed brightnesses from 25-255
+   and can roll diagonally into an available neighboring column before settling.
+2. **Red/Green/White Twinkles** — independent red/green fades with occasional warm-white accents.
+3. **Fireplace** — red-dominant rising heat, slowly changing fuel, and sparks.
+   Flame brightness is increased 20%, capped at 255, in the simulator and firmware;
+   firmware uses shorter flames to make floating embers more visible.
+4. **Candy Cane** — drifting red/white/green/white diagonal bands with soft edges.
+   Firmware scrolls 15% faster than the preview and independently randomizes
+   slant and scroll direction each time the pattern starts.
+5. **Christmas Tree Lights** — the latest 11-pixel-wide tree with green fill
+   RGB (0, 200, 25), a steady yellow star, three shallow curved red/white light
+   rows, reduced halos clipped to the tree, and black surroundings.
+   Individual flashes, flash-all, and fade-all run for 20 seconds each, with
+   one-second mode crossfades. Off bulbs stay at 1/12 brightness; flash peaks
+   and the star remain full brightness.
+
+It retains the XIAO ESP32-C6/D0 wiring and rotated serpentine mapping, wall/USB
+power profiles and two-second transitions. `POWER_WALL` is enabled: brightness
+is 255/255, power is capped at 2500mA, startup delay is 30 seconds, and patterns
+cycle every 60 seconds. Comment out `POWER_WALL` for USB testing at 150/255
+brightness, 400mA, and a three-second startup delay; the pattern duration is
+independently set by `PATTERN_DURATION_MS`.
+Rendering and LED transmission share a 60 FPS frame budget.
+The HSV conversion matches the simulator's conventional HSV colors rather
+than FastLED's rainbow HSV mapping. Other seasonal sketches are unchanged.
+
 ---
 
 ## Parts List
@@ -63,6 +95,58 @@ python run_simulator.py
 
 ### Controls
 
+The simulator starts with **Snowfall**: white pixels drift down with slightly
+varying brightness and accumulate at the bottom. Whenever the pile reaches 75
+settled snowflakes, the bottom row is removed and the entire pile drops one row.
+The remaining snow builds back up to 75 before the next drop; airborne flakes
+do not count. Use the pattern controls below to switch to other patterns.
+
+The next three patterns are **Christmas Twinkles** (independent red/green fades
+with occasional warm-white accents), **Fireplace** (red-dominant rising flames
+with orange hotspots, an ember bed, and drifting sparks), and **Candlelight**
+(three soft golden glows with independent gentle flicker).
+
+These are followed by **Christmas Lights** (three curved bulb strands with slow,
+independent fades), **Christmas Tree** (a full-height green triangle, roughly
+two-thirds of the panel width, with red/white twinkles), **Candy Cane** (slowly
+drifting red/white/green/white diagonal bands with soft two-pixel edge blends),
+and **Christmas Plaid** (crossing red/green
+bands with dark seams and fine gold accents), and **Christmas Bauble** (a shaded
+red sphere with a slowly moving warm-white highlight and a gold hanging cap).
+**Golden Shimmer** follows: an abstract flowing gold field with wandering
+warm-white reflections and soft temporal smoothing. It uses the shared
+spike-safe `inoise8_fixed` in `simulator/fastled_noise.py`.
+**Christmas Tree Lights** follows, combining the tree silhouette with three
+light rows and a steady bright-yellow, single-pixel star at the tip.
+The tree has an odd-width, 11-pixel base (one column wider than before).
+Its green fill is RGB (0, 220, 27), retaining the original green tint.
+It uses three
+shallow curved rows of lights starting at y=4, 8, and 12, each sagging one pixel
+in the center.
+Each row spans only the tree's width
+at that height; bulbs and their halos are clipped to the green tree, with black
+surroundings. Positions and colors are
+consistent across resets, alternating red and pure white along all three rows.
+Bulbs stay at least one-third illuminated. At 60 FPS the animation cycles every
+12 seconds through individual flashes, all-flash (half a second on, one second
+off), and all-together fading (a four-second dim-to-full-to-dim cycle).
+Modes crossfade over one second, and the active mode appears in the pattern name.
+There is no chaser. Every glint reaches full brightness.
+About 8% receive one full-brightness follow-up twinkle after a 6-12-frame gap.
+Follow-up twinkles cannot trigger further echoes.
+Halos follow the bulb brightness, with the same glow intensity for all colors,
+reduced to roughly half the original Lights Mix intensity.
+Bulb peaks and the yellow star remain full brightness.
+Flashes use four-frame fade-ins and six-frame fade-outs.
+Independent flashes last 12-24 frames, with staggered 360-1080-frame waits,
+with the same per-bulb timing as before and occasional follow-up twinkles.
+This pattern uses no noise.
+All remain available in the simulator; the five selected effects are also
+ported in the Christmas firmware above. The tree preview retains all three
+lighting modes; firmware cycles through the same modes with the timing and
+brightness adjustments described above.
+Other Christmas experiments remain simulator-only.
+
 | Key | Action |
 |-----|--------|
 | A / D (or Left/Right) | Switch patterns |
@@ -78,6 +162,8 @@ python run_simulator.py
 ```
 patterns/           Python pattern files (simulator)
   base.py           Shared utilities: xy_to_index, hsv_to_rgb, Pattern base class
+  snowfall.py       White snowfall with a 75-flake accumulation limit
+  christmas.py      Christmas patterns, including bauble and golden shimmer
   bokeh.py          Soft glowing orbs fading in/out independently
   ripple.py         Expanding rings from random points, like raindrops
   aurora.py         Slow drifting color blobs

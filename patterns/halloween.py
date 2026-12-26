@@ -8,7 +8,7 @@ import math
 import random
 
 from patterns.base import HEIGHT, NUM_LEDS, WIDTH, Pattern, hsv_to_rgb, xy_to_index
-from simulator.fastled_noise import inoise8_raw, qadd8
+from simulator.fastled_noise import inoise8_fixed as _inoise8_fixed
 
 BLACK = (0, 0, 0)
 ORANGE = (255, 58, 0)
@@ -44,12 +44,6 @@ def _blend(
 def _map(x: int, in_min: int, in_max: int, out_min: int, out_max: int) -> int:
     """Integer remap matching Arduino's map()."""
     return (x - in_min) * (out_max - out_min) // (in_max - in_min) + out_min
-
-
-def _inoise8_fixed(x: int, y: int) -> int:
-    """Match the firmware's spike-safe FastLED inoise8 wrapper."""
-    raw = max(-64, inoise8_raw(x, y))
-    return qadd8(raw + 64, raw + 64)
 
 
 class HalloweenRingFade(Pattern):

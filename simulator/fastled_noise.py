@@ -149,3 +149,9 @@ def inoise8(x: int, y: int) -> int:
     n = inoise8_raw(x, y)  # -64..+64
     n += 64                # 0..128
     return qadd8(n, n)     # 0..255
+
+
+def inoise8_fixed(x: int, y: int) -> int:
+    """Clamp the raw -65 overflow before scaling, matching the firmware fix."""
+    raw = max(-64, inoise8_raw(x, y))
+    return qadd8(raw + 64, raw + 64)
