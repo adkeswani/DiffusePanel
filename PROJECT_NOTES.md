@@ -73,11 +73,63 @@ python run_simulator.py
 | B | Cycle brightness levels |
 | Q / Escape | Quit |
 
+### New Year's Patterns (Simulator Only)
+
+The first two patterns in the browser are **New Year Fireworks & Embers** and
+**New Year 2026 -> 2027**. Start with fireworks; press D or Right to see the year
+transition. No Arduino firmware changes are included.
+The third pattern is **New Year Disco Ball** (press D or Right twice from startup).
+The next four are **Champagne Bubbles**, **Confetti**, **Celebration Ribbons**,
+and **Midnight Bloom**, in that order.
+
+Fireworks launch every 2.5 seconds at 60 FPS, each in a single LED column with a
+silver rocket and trail. Bursts can be gold, blue, pink, purple, green, or red.
+Burst centers range from LED row 1 to row 11 (top is row 0), allowing both high
+and low explosions.
+Only two burst styles are used: double bursts with a smaller, differently colored
+second explosion after 0.7 seconds, and golden willows that spread sideways with
+a brief two-pixel lift, then fall in five separated bright ember trails.
+Each willow trail occupies one LED column with gaps once the fan has spread.
+Willow motion and fading are sped up 1.6x, with 1.8x stronger gravity,
+lasting about 2.5-2.8 seconds after bursting at 60 FPS. They adjust their
+fall to the burst height to stay visible on the panel. Up to two fireworks
+overlap as embers cool through gold, orange, and red.
+The year sequence uses bold 5x7 digits in a centered square layout, with `20`
+above `26` / `27`, two blank columns between digits, and two blank rows between
+lines. Vertical strokes are two LEDs wide: hold 2026, crumble the 6 while keeping
+202 visible, reverse the same crumble paths to assemble a 7, hold 2027 for three seconds, crumble all four
+digits, then reassemble 2026 by playing the crumble paths backward.
+
+Each 16-second loop rotates both the crumble (falling embers, rightward wind,
+outward scatter, top-to-bottom cascade) and the number look (gold, moving rainbow,
+gold with silver sparkles). The current combination appears in the pattern name;
+all 12 combinations appear over 12 loops. Each crumble reverses along its own
+paths when rebuilding 2026. The next color look is already active as 2026
+reassembles, and continues through the next loop without a later color change.
+Forward wind paths always move right and off the panel; reverse assembly comes
+back from the right without blowing the last digit into its neighbors.
+The numbers keep their gentle four-second brightness pulse (72%-100%).
+The sequence does not track midnight. Like other frame-driven patterns, changing
+the simulator FPS changes animation speed; R resets with fresh random sparks.
+Text readability through the physical diffuser remains a hardware experiment.
+
+Disco Ball uses a large, rotating silver-faceted globe with colored mirror
+highlights and orbiting reflected light spots. It emphasizes moving light and
+contrast rather than small decorative details, with no full-panel strobe.
+
+Champagne Bubbles sends gold and ivory bubbles upward at varied speeds, with
+small sparkles as they pop at the top. Confetti uses six colorful, fluttering
+chips with rotating highlights and plenty of dark space. Celebration Ribbons
+weaves broad teal, purple, and ruby bands with soft edges and bright crossings.
+Midnight Bloom sends slow pairs of golden ripples outward from changing centers
+over a deep-blue background. All four are simulator-only and frame-driven.
+
 ### Project Structure
 
 ```
 patterns/           Python pattern files (simulator)
   base.py           Shared utilities: xy_to_index, hsv_to_rgb, Pattern base class
+  new_year.py       Seven New Year's patterns (simulator only)
   bokeh.py          Soft glowing orbs fading in/out independently
   ripple.py         Expanding rings from random points, like raindrops
   aurora.py         Slow drifting color blobs

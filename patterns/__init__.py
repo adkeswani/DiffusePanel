@@ -9,6 +9,15 @@ from patterns.falling_leaves import FallingLeaves
 from patterns.dreamy_aurora import DreamyAurora
 from patterns.falling_sand import FallingSand
 from patterns.creeping_moss import CreepingMoss
+from patterns.new_year import (
+    CelebrationRibbons,
+    ChampagneBubbles,
+    Confetti,
+    DiscoBall,
+    FireworksEmbers,
+    MidnightBloom,
+    YearTransition,
+)
 from patterns.eclipse import BloodMoonEclipse
 from patterns.halloween import (
     BreathingFog,
@@ -25,6 +34,13 @@ from patterns.fall import (
 )
 
 ALL_PATTERNS = [
+    FireworksEmbers,
+    YearTransition,
+    DiscoBall,
+    ChampagneBubbles,
+    Confetti,
+    CelebrationRibbons,
+    MidnightBloom,
     HalloweenRingFade,
     EvilEyes,
     BreathingFog,
